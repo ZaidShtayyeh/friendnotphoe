@@ -1,7 +1,7 @@
 /* Shared, deterministic canvas renderer for the article animation and exports. */
 (function (scope) {
   const W = 1200, H = 960, DURATION = 10, TAU = Math.PI * 2;
-  const palette = { space: '#0e1b3c', cream: '#f2f0e7', green: '#4ccc76', coral: '#e4645c' };
+  const palette = { space: '#0a142d', cream: '#f2f0e7', green: '#4ccc76', coral: '#e4645c' };
   function createScene(canvas, paths, createCanvas, Path, {showTitle = false, assets = {}, height = 960, planetY = 480} = {}) {
     const H = height;
     const ctx = canvas.getContext('2d');
@@ -18,7 +18,7 @@
     }));
     const background = createCanvas(W, H), bg = background.getContext('2d');
     const base = bg.createRadialGradient(600, planetY + 50, 0, 600, planetY + 50, Math.max(800, H * .7));
-    base.addColorStop(0, '#1b3158'); base.addColorStop(.55, palette.space); base.addColorStop(1, '#091229');
+    base.addColorStop(0, '#132444'); base.addColorStop(.55, palette.space); base.addColorStop(1, '#070d1f');
     bg.fillStyle = base; bg.fillRect(0, 0, W, H);
     for (let i = 0; i < 24000; i++) {
       bg.fillStyle = i % 2 ? 'rgba(242,240,231,.025)' : 'rgba(0,0,0,.035)';
@@ -222,8 +222,16 @@
       ctx.save();ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
       ctx.drawImage(background,0,0);
       for (const s of stars) {
-        const twinkle = s.a * (.74 + .26*Math.sin(phase*TAU*s.f+s.p));
-        if(s.cross) sparkle(s.x,s.y,s.r*(.95+.05*Math.sin(phase*TAU+s.p)),twinkle+.1);
+        const wave=.5+.5*Math.sin(seconds*TAU/(5.8+s.f*.9)+s.p);
+        const twinkle=s.a*(.74+.26*wave);
+        if(s.cross) {
+          const alpha=.12+s.a*(.4+.92*wave*wave);
+          ctx.save();ctx.globalAlpha=alpha*.16;
+          const glow=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r*2.2);
+          glow.addColorStop(0,'#c6dce8');glow.addColorStop(1,'rgba(198,220,232,0)');
+          ctx.fillStyle=glow;ctx.fillRect(s.x-s.r*2.2,s.y-s.r*2.2,s.r*4.4,s.r*4.4);ctx.restore();
+          sparkle(s.x,s.y,s.r*(.93+.1*wave),alpha);
+        }
         else {ctx.globalAlpha=twinkle;ctx.fillStyle='#d8e5fa';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,TAU);ctx.fill();}
       }
       ctx.globalAlpha=1;
