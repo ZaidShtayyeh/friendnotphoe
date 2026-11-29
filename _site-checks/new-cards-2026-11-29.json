@@ -1,0 +1,50 @@
+[
+  {
+    "id": 124,
+    "key": "something-smells-fishy",
+    "name": "Something Smells Fishy",
+    "city": "NYC",
+    "hp": 300,
+    "color": "gold",
+    "badge": "NYC",
+    "area": "Chinatown",
+    "vibes": "Fresh fish, bar seating and just deep enough in Chinatown to scare off the TikTokers. I love a donburi and they take the flavor matching or whatever to a different level. First come first serve so there miiight be a line. Perfect solo spot.",
+    "moves": [
+      "Everything"
+    ],
+    "stats": [
+      90,
+      30,
+      70
+    ],
+    "type": "special",
+    "mapsURL": "https://maps.google.com/?cid=1834888370456691611",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 92,
+    "surfaceBaked": false
+  },
+  {
+    "id": 125,
+    "key": "mary-os",
+    "name": "Mary O’s",
+    "city": "NYC",
+    "hp": 260,
+    "color": "green",
+    "badge": "NYC",
+    "area": "East Village",
+    "vibes": "I already love the Irish but this place takes my love to another level. Scones with butter and homemade jam until they sell out (they sell out fast). Salty balanced with buttery, sweet... you’re really getting everything all in one bite. There will be a line and you need to go early before they sell out.",
+    "moves": [
+      "Scone"
+    ],
+    "stats": [
+      80,
+      5,
+      5
+    ],
+    "type": "food",
+    "mapsURL": "https://maps.google.com/?cid=6507523420758541222",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 93,
+    "surfaceBaked": false
+  }
+]

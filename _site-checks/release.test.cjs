@@ -12,8 +12,8 @@ test('every existing live card and its metadata survive, with real HD files and 
   assert.deepEqual(data.cards.filter(c=>ids.has(c.id)).map(({thumb,...c})=>c),originals.map(approvedExisting));
   for(const c of data.cards){assert.ok(fs.existsSync(path.join(root,c.image.split('?')[0])));assert.ok(fs.existsSync(path.join(root,c.thumb.split('?')[0])));}
 });
-test('the twenty new tracker cards have unique links, correct categories and valid city locations',()=>{
-  const expected=JSON.parse(fs.readFileSync(path.join(__dirname,'new-cards-2026-11-15.json'),'utf8'));
+test('new tracker cards have unique links, correct categories and valid city locations',()=>{
+  const expected=[...require('./new-cards-2026-11-15.json'),...require('./new-cards-2026-11-29.json')];
   const friends=JSON.parse(fs.readFileSync(path.join(__dirname,'friend-cards-2026-11-21.json'),'utf8'));
   assert.equal(data.cards.length,77+expected.length+friends.length+refresh.added.length);
   assert.equal(new Set(data.cards.map(c=>c.id)).size,data.cards.length);
@@ -30,7 +30,7 @@ test('the twenty new tracker cards have unique links, correct categories and val
     const [south,north,west,east]=bounds[c.city];assert.ok(c.lat>south&&c.lat<north&&c.lng>west&&c.lng<east,e.name);
     for(const field of ['area','vibes','moves'])assert.ok(ctx.window.FNP_SEARCH[c.id][field],e.name+' '+field);
   }
-  assert.deepEqual(Object.fromEntries(['NYC','Boston','London'].map(city=>[city,data.cards.filter(c=>c.city===city).length])),{NYC:80,Boston:8,London:9});
+  assert.deepEqual(Object.fromEntries(['NYC','Boston','London'].map(city=>[city,data.cards.filter(c=>c.city===city).length])),{NYC:82,Boston:8,London:9});
 });
 test('the homepage entrance lands in the first four positions in both layouts',()=>{
   const source=fs.readFileSync(path.join(root,'assets/site-v3/app.js'),'utf8');
