@@ -149,7 +149,10 @@
     "mapsURL": "https://maps.google.com/?cid=10963715579629684581",
     "sourceSheet": "Sheet1",
     "sourceRow": 98,
-    "surfaceBaked": false
+    "surfaceBaked": false,
+    "assetVersion": "20261129-il-lago-crop",
+    "cropY": 0.3,
+    "cropAdjustment": "Down 2.5 clicks"
   },
   {
     "id": 130,

@@ -25,7 +25,7 @@ test('new tracker cards have unique links, correct categories and valid city loc
     const c=data.cards.find(c=>c.id===e.id);assert.ok(c,e.name);
     const approved=approvedExisting({id:e.id,hp:e.hp,vibes:[e.type]});
     assert.deepEqual([c.name,c.city,c.hp,c.vibes[0]],[e.name,e.city,approved.hp,approved.vibes[0]]);
-    const version=refresh.updated.some(x=>x.id===c.id)?'?v='+refresh.version:'';
+    const version=e.assetVersion?'?v='+e.assetVersion:refresh.updated.some(x=>x.id===c.id)?'?v='+refresh.version:'';
     assert.equal(c.image,approvedURL(c.id,'assets/cards-finish-v12/'+e.key+'.webp'+version));assert.equal(c.thumb,approvedURL(c.id,'assets/cards-finish-v12/'+e.key+'-750.webp'+version));
     const [south,north,west,east]=bounds[c.city];assert.ok(c.lat>south&&c.lat<north&&c.lng>west&&c.lng<east,e.name);
     for(const field of ['area','vibes','moves'])assert.ok(ctx.window.FNP_SEARCH[c.id][field],e.name+' '+field);
