@@ -35,7 +35,7 @@ function navigate(page,{push=true,y=0}={}){
  $('.masthead-note').textContent=page==='home'?'':page==='article'?'ADVENTURES':page.toUpperCase();
  if($('#menu-dialog').open)$('#menu-dialog').close();$('#open-menu').setAttribute('aria-expanded','false');
  window.FnpSoftHeart?.setActive(page==='home');
- syncArticleArt();
+ syncInfinityArt();
  document.title='Friend Not Phoe — '+({home:'Home',explore:'Explore',adventures:'Adventures',article:activePost.title})[page];
  if(page==='home'||page==='explore'){renderCollection(false);if(state.view==='map')requestAnimationFrame(()=>map?.invalidateSize());}
  if(page==='adventures'||page==='article')requestAnimationFrame(fitRings);
@@ -50,7 +50,12 @@ function toAnchor(id){
  }
  const page=id==='collection'?'explore':'adventures';
  if(state.page!==page)navigate(page,{push:true});
- requestAnimationFrame(()=>$('#'+id).scrollIntoView({behavior:state.motionOff?'instant':'smooth',block:'start'}));
+ requestAnimationFrame(()=>{
+  if(id==='stories'){
+   const area=$('.journal-pullback'),stage=$('.journal-stage'),header=innerWidth<700?76:90;
+   window.scrollTo({top:area.offsetTop+area.offsetHeight-stage.offsetHeight-header,behavior:state.motionOff?'instant':'smooth'});
+  }else $('#'+id).scrollIntoView({behavior:state.motionOff?'instant':'smooth',block:'start'});
+ });
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const dest=a.getAttribute('href').slice(1);if(dest==='main-content')return;e.preventDefault();if(dest==='collection'||dest==='stories'){toAnchor(dest);return;}navigate(dest==='exploration'?'explore':dest);});
 function routeLocation(){
@@ -164,15 +169,26 @@ const storyNumber=p=>String(p.number??p.id+1).padStart(2,'0');
 $('#story-preview').textContent=post.preview;
 $('#featured-story-number').textContent=storyNumber(post)+' / '+(post.kicker||'THE BEGINNING');
 if(post.titleLines)$('#featured-story-title').innerHTML=post.titleLines.map((line,i)=>i?'<i>'+esc(line)+'</i>':esc(line)).join('<br>');
-$('#journal-art').setAttribute('aria-label','Read '+post.title);
+$('#journal-art').setAttribute('aria-label',post.title+' artwork');
+$('.journal-story-info').dataset.storyId=String(post.id);
+$('#journal-infinity-frame').hidden=post.art!=='infinity';
 $('#journal-art').classList.toggle('has-infinity',post.art==='infinity');
 $('.journal-infinity-poster').hidden=post.art!=='infinity';
 $('#story-count').textContent=String(posts.length).padStart(2,'0')+' '+(posts.length===1?'STORY':'STORIES')+' & COUNTING';
-$('#story-list').innerHTML=stories.map(p=>`<button class="story-index-row" data-post="${p.id}"><span>${storyNumber(p)}</span><span class="story-index-title">${esc(p.title)}</span><span class="story-index-date">${esc(p.date)}</span><span class="story-index-arrow">↗</span></button>`).join('');
-let articleArtVisible=true;
-function syncArticleArt(){const frame=$('#article-infinity-frame');if(frame?.getAttribute('src'))frame.contentWindow?.postMessage({type:'fnp-art-visibility',active:state.page==='article'&&activePost.art==='infinity'&&articleArtVisible},location.origin);}
-$('#article-infinity-frame').addEventListener('load',syncArticleArt);
-new IntersectionObserver(entries=>{articleArtVisible=entries[0].isIntersecting;syncArticleArt();},{rootMargin:'120px'}).observe($('#article-infinity'));
+const storyTitle=p=>(p.titleLines||(p.id===0?['For us','amongst friends']:[p.title])).map((line,i)=>i?'<i>'+esc(line)+'</i>':esc(line)).join('<br>');
+$('#story-list').innerHTML=stories.slice(1).map(p=>`<article class="story-feature" data-story-id="${p.id}" aria-labelledby="story-title-${p.id}"><button class="story-feature-art" data-post="${p.id}" aria-label="Read ${esc(p.title)}"><span class="sbuf-art" aria-hidden="true"><span class="sbuf-track"></span></span></button><div class="story-feature-info"><span class="eyebrow">${storyNumber(p)} / ${esc(p.kicker||'THE BEGINNING')}</span><h2 id="story-title-${p.id}">${storyTitle(p)}</h2><p>${esc(p.preview)}</p><button class="text-button story-read" data-post="${p.id}">Read the story <span>↗</span></button></div></article>`).join('');
+let journalArtRevealed=false;
+const infinityFrames=$$('[data-infinity-view]').map(frame=>({frame,visible:false}));
+function syncInfinityArt(){
+ for(const item of infinityFrames){
+  const {frame,visible}=item,view=frame.dataset.infinityView;
+  const showing=state.page===view&&visible&&(view==='adventures'?post.art==='infinity':activePost.art==='infinity');
+  if(showing&&!frame.getAttribute('src'))frame.src='assets/article-infinity/index.html';
+  if(frame.getAttribute('src'))frame.contentWindow?.postMessage({type:'fnp-art-visibility',active:showing&&(view!=='adventures'||journalArtRevealed)},location.origin);
+ }
+}
+const infinityObserver=new IntersectionObserver(entries=>{for(const entry of entries){const item=infinityFrames.find(item=>item.frame===entry.target);item.visible=entry.isIntersecting;}syncInfinityArt();},{rootMargin:'120px'});
+for(const {frame} of infinityFrames){frame.addEventListener('load',syncInfinityArt);infinityObserver.observe(frame);}
 
 function setArticle(p){
  activePost=p;$('#article-meta').textContent=p.city+' / '+p.date;$('#article-title').textContent=p.title;
@@ -180,10 +196,10 @@ function setArticle(p){
  if(infinity&&!$('#article-infinity-frame').getAttribute('src'))$('#article-infinity-frame').src='assets/article-infinity/index.html';
  $('#article-body').classList.toggle('document-format',p.format==='google-doc');$('#article-body').innerHTML=p.content;
  for(const img of $$('#article-body img'))if(img.getAttribute('src')?.startsWith('assets/'))img.src=asset(img.getAttribute('src'));
- syncArticleArt();
+ syncInfinityArt();
 }
 function openStory(p=post){setArticle(p);navigate('article');history.replaceState(history.state,'',location.pathname+location.search+'#post-'+p.id);lastRoutedURL=location.href;}
-$('#open-story').addEventListener('click',()=>openStory());$('#journal-art').addEventListener('click',()=>openStory());$('#story-list').addEventListener('click',e=>{const b=e.target.closest('[data-post]');if(b)openStory(posts.find(p=>p.id===Number(b.dataset.post)));});
+$('#open-story').addEventListener('click',()=>openStory());$('#story-list').addEventListener('click',e=>{const b=e.target.closest('[data-post]');if(b)openStory(posts.find(p=>p.id===Number(b.dataset.post)));});
 // Keep the original moving letter artwork, including its typeface and colours.
 const rings=[];
 document.fonts.load("140px 'Luckiest Guy'").then(()=>{const ctx=document.createElement('canvas').getContext('2d');ctx.font="140px 'Luckiest Guy'";const phrase='FOR US AMONGST FRIENDS  '.repeat(2),glyphs=[...phrase],widths=glyphs.map(ch=>ctx.measureText(ch).width),total=widths.reduce((a,b)=>a+b,0);for(const art of $$('.sbuf-art')){const track=art.querySelector('.sbuf-track');let sum=0;glyphs.forEach((ch,i)=>{if(ch!==' '){const el=document.createElement('span');el.className='sbuf-ch';el.textContent=ch;el.style.animationDelay='-'+((sum+widths[i]/2)/total*50)+'s';track.appendChild(el);}sum+=widths[i];});rings.push({art,track,total,letters:[...track.children],lastW:0,lastH:0});new ResizeObserver(fitRings).observe(art);}fitRings();});
@@ -242,7 +258,7 @@ function updateScene(time){const dt=Math.min((time-lastTime)/1000,.05)||0;lastTi
   if(document.body.dataset.focus!=='heart'&&((state.motionOff&&rawProgress>=.999)||settle===1))completeJourney();
  }else{document.body.style.removeProperty('--home-alpha');$('#explore-page').inert=false;$('.home-sticky').inert=false;for(const el of $$('.awaiting-landing'))el.classList.remove('awaiting-landing');document.body.classList.remove('journey-in-collection');}
  if(state.page==='adventures'){
-  const area=$('.journal-pullback'),stage=$('.journal-stage'),rect=area.getBoundingClientRect();const header=innerWidth<700?76:90;const p=clamp((-rect.top+header)/(area.offsetHeight-stage.offsetHeight));const t=p*p*(3-2*p),mobile=innerWidth<700,H=stage.clientHeight,W=innerWidth;const art=$('#journal-art');const infinity=post.art==='infinity';const endW=mobile?W*(infinity?.84:.65):Math.min(W*.43,H*.78);const endH=endW*(infinity?.8:1);const startH=H*.92;art.style.setProperty('--art-left',mix(W*.02,mobile?W*(infinity?.08:.175):W*.055,t)+'px');art.style.setProperty('--art-top',mix(H*.02,mobile?H*.025:(H-endH)/2,t)+'px');art.style.setProperty('--art-width',mix(W*.96,endW,t)+'px');art.style.setProperty('--art-height',mix(startH,endH,t)+'px');stage.style.setProperty('--opening-opacity',1-clamp(p/.38));stage.style.setProperty('--story-art-opacity',clamp((p-.28)/.3));stage.style.setProperty('--info-opacity',clamp((p-.47)/.35));stage.style.setProperty('--info-y',mix(25,0,clamp((p-.47)/.4))+'px');stage.style.setProperty('--info-top',(endH+H*.08)+'px');$('.journal-story-info').inert=p<.68;$('.journal-scroll').style.pointerEvents=p>.3?'none':'auto';
+  const area=$('.journal-pullback'),stage=$('.journal-stage'),rect=area.getBoundingClientRect();const header=innerWidth<700?76:90;const p=clamp((-rect.top+header)/(area.offsetHeight-stage.offsetHeight));const t=p*p*(3-2*p),mobile=innerWidth<700,H=stage.clientHeight,W=innerWidth;const art=$('#journal-art');const infinity=post.art==='infinity';const endW=mobile?W*(infinity?.84:.65):Math.min(W*.43,H*.78);const endH=endW*(infinity?.8:1);const startH=H*.92;art.style.setProperty('--art-left',mix(W*.02,mobile?W*(infinity?.08:.175):W*.055,t)+'px');art.style.setProperty('--art-top',mix(H*.02,mobile?H*.025:(H-endH)/2,t)+'px');art.style.setProperty('--art-width',mix(W*.96,endW,t)+'px');art.style.setProperty('--art-height',mix(startH,endH,t)+'px');stage.style.setProperty('--opening-opacity',1-clamp(p/.38));stage.style.setProperty('--story-art-opacity',clamp((p-.28)/.3));const revealed=p>.28;if(revealed!==journalArtRevealed){journalArtRevealed=revealed;syncInfinityArt();}$('#journal-infinity-frame').inert=p<.68;stage.style.setProperty('--info-opacity',clamp((p-.47)/.35));stage.style.setProperty('--info-y',mix(25,0,clamp((p-.47)/.4))+'px');stage.style.setProperty('--info-top',(endH+H*.08)+'px');$('.journal-story-info').inert=p<.68;$('.journal-scroll').style.pointerEvents=p>.3?'none':'auto';
  }
 
 }
