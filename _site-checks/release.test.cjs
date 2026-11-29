@@ -20,7 +20,7 @@ test('new tracker cards have unique links, correct categories and valid city loc
   const slug=c=>c.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,'').replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   assert.equal(new Set(data.cards.map(slug)).size,data.cards.length);
   const ctx={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'assets/site-v3/search-data.js'),'utf8'),ctx);
-  const bounds={NYC:[40,41,-75,-73],Boston:[42,43,-72,-70],London:[51,52,-1,1],Beirut:[33.8,34,35.4,35.7],Brussels:[50.7,51,4.2,4.6],Geneva:[46.1,46.3,6,6.3],Barcelona:[41,42,2,3]};
+  const bounds={NYC:[40,41,-75,-73],Boston:[42,43,-72,-70],London:[51,52,-1,1],Beirut:[33.8,34,35.4,35.7],Brussels:[50.7,51,4.2,4.6],Geneva:[46.1,46.3,6,6.3],Barcelona:[41,42,2,3],Chicago:[41,43,-88,-87]};
   for(const e of expected){
     const c=data.cards.find(c=>c.id===e.id);assert.ok(c,e.name);
     const approved=approvedExisting({id:e.id,hp:e.hp,vibes:[e.type]});
@@ -30,7 +30,7 @@ test('new tracker cards have unique links, correct categories and valid city loc
     const [south,north,west,east]=bounds[c.city];assert.ok(c.lat>south&&c.lat<north&&c.lng>west&&c.lng<east,e.name);
     for(const field of ['area','vibes','moves'])assert.ok(ctx.window.FNP_SEARCH[c.id][field],e.name+' '+field);
   }
-  assert.deepEqual(Object.fromEntries(['NYC','Boston','London'].map(city=>[city,data.cards.filter(c=>c.city===city).length])),{NYC:82,Boston:8,London:9});
+  assert.deepEqual(Object.fromEntries(['NYC','Boston','London'].map(city=>[city,data.cards.filter(c=>c.city===city).length])),{NYC:84,Boston:8,London:9});
 });
 test('the homepage entrance lands in the first four positions in both layouts',()=>{
   const source=fs.readFileSync(path.join(root,'assets/site-v3/app.js'),'utf8');

@@ -200,5 +200,81 @@
     "sourceSheet": "Sheet1",
     "sourceRow": 100,
     "surfaceBaked": false
+  },
+  {
+    "id": 132,
+    "key": "au-cheval",
+    "name": "Au Cheval",
+    "city": "Chicago",
+    "hp": 250,
+    "color": "green",
+    "badge": "Chicago",
+    "area": "West Loop",
+    "vibes": "Honestly, kind of the OG ‘man, this place has a really good burger’ spot, and it’s about time people pay their respects. I know there’s one in NY, but the Chicago one set the scene.",
+    "moves": [
+      "Cheeseburger"
+    ],
+    "stats": [
+      70,
+      50,
+      65
+    ],
+    "type": "food",
+    "mapsURL": "https://maps.google.com/?cid=14895351767103572712",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 96,
+    "surfaceBaked": false
+  },
+  {
+    "id": 133,
+    "key": "rigor-hill-market",
+    "name": "Rigor Hill Market",
+    "city": "NYC",
+    "hp": 260,
+    "color": "green",
+    "badge": "NYC",
+    "area": "Tribeca",
+    "vibes": "Yes, it is expensive (obvi... you’re in Tribeca), but honestly, it’s kind of the perfect weekend morning spot. Fresh produce (like really fresh) and good coffee. They will take their time, the space is pretty tight, but ouf, it really hits.",
+    "moves": [
+      "Breakfast sandwich",
+      "Whitefish salad",
+      "Turkey sandwich"
+    ],
+    "stats": [
+      70,
+      60,
+      40
+    ],
+    "type": "food",
+    "mapsURL": "https://maps.google.com/?cid=13097518729475121278",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 101,
+    "surfaceBaked": false
+  },
+  {
+    "id": 134,
+    "key": "one-white-street",
+    "name": "One White Street",
+    "city": "NYC",
+    "hp": 250,
+    "color": "green",
+    "badge": "NYC",
+    "area": "Tribeca",
+    "vibes": "A restaurant that is often overlooked in NY, which means it’s kind of easy to book. Michelin-listed (but not in the annoying way), with three floors. Good fam spot, good date spot—don’t overcomplicate. I only go for the burger.",
+    "moves": [
+      "Cheeseburger",
+      "Steak tartare",
+      "Radicchio salad"
+    ],
+    "stats": [
+      70,
+      50,
+      65
+    ],
+    "type": "food",
+    "mapsURL": "https://maps.google.com/?cid=12136952659801835810",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 102,
+    "surfaceBaked": false
   }
 ]
