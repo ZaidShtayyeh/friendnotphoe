@@ -47,7 +47,7 @@ test('the refresh changes only approved ratings/colors and preserves every exist
  const mama=data.cards.filter(c=>c.creator?.name==='Mama');
  assert.equal(mama.length,1);assert.equal(mama[0].hp,235);assert.equal(mama[0].city,'Naples');
 });
-test('the two owner additions preserve all 121 published cards, reviews, and both articles',()=>{
+test('the new owner additions preserve all 121 published cards, reviews, and both articles',()=>{
  const previousSearch=read(cp.execFileSync('git',['show','6e19927:assets/site-v3/search-data.js'],{cwd:root,encoding:'utf8'})).FNP_SEARCH;
  assert.equal(published.cards.length,121);assert.equal(data.cards.length,121+latest.length);
  assert.deepEqual(data.cards.slice(0,121),published.cards);assert.deepEqual(data.posts,published.posts);

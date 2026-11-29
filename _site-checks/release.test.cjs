@@ -20,7 +20,7 @@ test('new tracker cards have unique links, correct categories and valid city loc
   const slug=c=>c.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,'').replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   assert.equal(new Set(data.cards.map(slug)).size,data.cards.length);
   const ctx={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'assets/site-v3/search-data.js'),'utf8'),ctx);
-  const bounds={NYC:[40,41,-75,-73],Boston:[42,43,-72,-70],London:[51,52,-1,1]};
+  const bounds={NYC:[40,41,-75,-73],Boston:[42,43,-72,-70],London:[51,52,-1,1],Beirut:[33.8,34,35.4,35.7],Brussels:[50.7,51,4.2,4.6],Geneva:[46.1,46.3,6,6.3],Barcelona:[41,42,2,3]};
   for(const e of expected){
     const c=data.cards.find(c=>c.id===e.id);assert.ok(c,e.name);
     const approved=approvedExisting({id:e.id,hp:e.hp,vibes:[e.type]});

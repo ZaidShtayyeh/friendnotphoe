@@ -46,5 +46,159 @@
     "sourceSheet": "Sheet1",
     "sourceRow": 93,
     "surfaceBaked": false
+  },
+  {
+    "id": 126,
+    "key": "em-sherif-deli",
+    "name": "Em Sherif Deli",
+    "city": "Beirut",
+    "hp": 300,
+    "color": "gold",
+    "badge": "Beirut",
+    "area": "Downtown",
+    "vibes": "Bar for bar, this is the best café in the world. Honestly, it’s a bit more than a café... it’s a larping spot, it’s a post-tala3 morning situ, go with the family and so much more. Yes, it is expensive for Leb, but man it is good. Em Sherif standard with more of a hip feel. I love.",
+    "moves": [
+      "Kibbeh nayyeh on sourdough",
+      "Banadoura sandwich (I had to)",
+      "Everything else"
+    ],
+    "stats": [
+      90,
+      80,
+      80
+    ],
+    "type": "special",
+    "mapsURL": "https://maps.google.com/?cid=6581084359945822551",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 94,
+    "surfaceBaked": false
+  },
+  {
+    "id": 127,
+    "key": "frit-flagey",
+    "name": "Frit Flagey",
+    "city": "Brussels",
+    "hp": 245,
+    "color": "green",
+    "badge": "Brussels",
+    "area": "Flagey",
+    "vibes": "A beacon, if you will. There’s something iconic about getting off the tram at Flagey and seeing the friterie in the square. It’s perfect because you gravitate that direction after a bar situ. Yes, mayonnaise is the best sauce with fries... I mean frites!",
+    "moves": [
+      "Mayonnaise",
+      "Andalouse",
+      "Curry ketchup"
+    ],
+    "stats": [
+      70,
+      5,
+      15
+    ],
+    "type": "food",
+    "mapsURL": "https://maps.google.com/?cid=2652758349712848599",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 95,
+    "surfaceBaked": false
+  },
+  {
+    "id": 128,
+    "key": "frit-cocq",
+    "name": "Frit Cocq",
+    "city": "Brussels",
+    "hp": 270,
+    "color": "gold",
+    "badge": "Brussels",
+    "area": "Fernand Cocq",
+    "vibes": "The perfect corner bar for a beer, a spritz, a life-reflection convo or just a yap session. This place can do it all, brev. They don’t try too hard and that is why it works. Nice outdoor seating—go when it’s nice, ideally.",
+    "moves": [
+      "Beer",
+      "Spritz",
+      "Yap"
+    ],
+    "stats": [
+      50,
+      65,
+      70
+    ],
+    "type": "special",
+    "mapsURL": "https://maps.google.com/?cid=700187248165429215",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 97,
+    "surfaceBaked": false
+  },
+  {
+    "id": 129,
+    "key": "il-lago",
+    "name": "Il Lago",
+    "city": "Geneva",
+    "hp": 275,
+    "color": "green",
+    "badge": "Geneva",
+    "area": "Saint-Gervais",
+    "vibes": "In the Four Seasons with a perfect view of the lake—there’s really not much to dislike about a scene like that. Good food, white tablecloths but in the nice way, and a perfect I’m-in-Geneva type of place.",
+    "moves": [
+      "Show them the pic of this card",
+      "Bread scene",
+      "More pasta"
+    ],
+    "stats": [
+      80,
+      60,
+      80
+    ],
+    "type": "food",
+    "mapsURL": "https://maps.google.com/?cid=10963715579629684581",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 98,
+    "surfaceBaked": false
+  },
+  {
+    "id": 130,
+    "key": "les-armures",
+    "name": "Les Armures",
+    "city": "Geneva",
+    "hp": 260,
+    "color": "green",
+    "badge": "Geneva",
+    "area": "Old Town",
+    "vibes": "A very cozy, very Geneva spot. They have the classics. Don’t be inventive—just get the classics.",
+    "moves": [
+      "Steak tartare"
+    ],
+    "stats": [
+      75,
+      60,
+      70
+    ],
+    "type": "food",
+    "mapsURL": "https://maps.google.com/?cid=17118191894769699339",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 99,
+    "surfaceBaked": false
+  },
+  {
+    "id": 131,
+    "key": "lluritu",
+    "name": "Lluritu",
+    "city": "Barcelona",
+    "hp": 280,
+    "color": "green",
+    "badge": "BCN",
+    "area": "Gràcia",
+    "vibes": "This is what a fish spot is supposed to be. Casual, aesthetic, cheap and good as f (like really, really good). The type of place that will convert a non-seafood person to being a seafood person. Pls go here.",
+    "moves": [
+      "Anxoves",
+      "Navalles planxa",
+      "Polp sec"
+    ],
+    "stats": [
+      85,
+      50,
+      75
+    ],
+    "type": "food",
+    "mapsURL": "https://maps.google.com/?cid=2975004854694016298",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 100,
+    "surfaceBaked": false
   }
 ]
