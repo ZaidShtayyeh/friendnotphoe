@@ -1,0 +1,24 @@
+html,body{margin:0;background:#0e1b3c}button{cursor:pointer}
+@font-face{font-family:'Fnp Display';src:url('../site-v3/assets/luckiest-guy.ttf') format('truetype');font-weight:400;font-display:block}
+#fnp-planet-swap{position:relative;width:100%;background:#0e1b3c;color:#f2f0e7;overflow:hidden}
+#fnp-planet-swap canvas{display:block;width:100%;height:auto;aspect-ratio:5/4}
+#fnp-planet-swap .fnp-controls{position:absolute;left:18px;right:18px;bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#fnp-planet-swap .fnp-controls button{box-sizing:border-box;min-height:44px;border:1px solid #d9e5fa40;border-radius:24px;padding:10px 17px;background:#101d37e8;color:#f2f0e7;font:400 13px Arial,sans-serif;white-space:nowrap}
+#fnp-planet-swap .fnp-controls button:hover{background:#233451}
+#fnp-planet-swap .fnp-controls button:focus-visible{outline:2px solid #f2f0e7;outline-offset:3px}
+#fnp-planet-swap .fnp-controls .fnp-swap{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:7px;width:230px;min-height:62px;padding:10px;border:0;border-radius:0;background:transparent;color:#4ccc76;font:400 30px/1.1 'Fnp Display',sans-serif;letter-spacing:.01em;transform:rotate(-4deg)}
+#fnp-planet-swap .fnp-swap .swap-word{position:relative;z-index:1;-webkit-text-stroke:1.2px #e4645c;paint-order:stroke fill;text-shadow:0 2px 0 #803d4b,0 4px 8px #07122688;transition:transform .22s cubic-bezier(.2,.8,.3,1.3)}
+#fnp-planet-swap .fnp-swap .swap-word:first-of-type{transform:translateY(-1px) rotate(-3deg)}
+#fnp-planet-swap .fnp-swap .swap-word:nth-of-type(2){transform:translateY(1px) rotate(2deg)}
+#fnp-planet-swap .fnp-swap .swap-orbit{position:absolute;left:0;top:16px;width:100%;height:31px;border:1px solid #f3d7a25c;border-radius:50%;transform:rotate(-9deg);pointer-events:none;transition:border-color .2s}
+#fnp-planet-swap .fnp-swap .swap-orbit:before,#fnp-planet-swap .fnp-swap .swap-orbit:after{content:'';position:absolute;width:5px;height:5px;border-radius:50%;top:50%;margin-top:-2px}
+#fnp-planet-swap .fnp-swap .swap-orbit:before{left:-2px;background:#ed7891;box-shadow:0 0 7px #ed789166}
+#fnp-planet-swap .fnp-swap .swap-orbit:after{right:-2px;background:#e8d49e;box-shadow:0 0 7px #e8d49e66}
+#fnp-planet-swap .fnp-controls .fnp-swap:hover{background:transparent}
+#fnp-planet-swap .fnp-swap:hover .swap-word:first-of-type{transform:translateY(-3px) rotate(-6deg)}
+#fnp-planet-swap .fnp-swap:hover .swap-word:nth-of-type(2){transform:translateY(-1px) rotate(4deg)}
+#fnp-planet-swap .fnp-swap:hover .swap-orbit{border-color:#f3d7a2a3}
+#fnp-planet-swap .fnp-swap:active .swap-word{transform:translateY(1px) scale(.97)}
+#fnp-planet-swap .fnp-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:400px){#fnp-planet-swap .fnp-controls{left:12px;right:10px;bottom:10px;gap:8px}#fnp-planet-swap .fnp-controls button{padding:9px 13px;font-size:12px}#fnp-planet-swap .fnp-controls .fnp-swap{width:158px;min-height:48px;padding:8px;gap:5px;font-size:21px}#fnp-planet-swap .fnp-swap .swap-word{-webkit-text-stroke-width:1px}#fnp-planet-swap .fnp-swap .swap-orbit{top:13px;height:24px}}
+@media(prefers-reduced-motion:reduce){#fnp-planet-swap .fnp-swap .swap-word,#fnp-planet-swap .fnp-swap .swap-orbit{transition:none}}

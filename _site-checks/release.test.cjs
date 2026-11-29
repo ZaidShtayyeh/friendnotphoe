@@ -44,7 +44,12 @@ test('the homepage entrance lands in the first four positions in both layouts',(
   }
 });
 test('published stories survive exactly and drafts stay private',()=>{
-  assert.deepEqual(data.posts,original('blogPosts').filter(p=>p.status==='live'));
+  const published=original('blogPosts').filter(p=>p.status==='live');
+  for(const story of published)assert.deepEqual(data.posts.find(p=>p.id===story.id),story);
+  // The second article was explicitly approved for publication on 29 November.
+  assert.deepEqual(data.posts.map(p=>p.id),[1,...published.map(p=>p.id)]);
+  assert.ok(data.posts.every(p=>p.status==='live'));
+  assert.equal(data.posts[0].title,'From a Friend to Infinity');
 });
 test('the creator uses its existing live integration settings',()=>{
   const old=cp.execFileSync('git',['show','2e2b3a0:betweenusfriends/index.html'],{cwd:root,encoding:'utf8'});
