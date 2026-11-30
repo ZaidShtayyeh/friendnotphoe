@@ -9,6 +9,9 @@ const search=read(fs.readFileSync(path.join(root,'assets/site-v3/search-data.js'
 const expected=[...JSON.parse(fs.readFileSync(path.join(__dirname,'friend-cards-2026-11-21.json'),'utf8')),...refresh.added.filter(c=>c.creator)];
 const latest=require('./new-cards-2026-11-29.json');
 const published=read(cp.execFileSync('git',['show','6e19927:assets/site-v3/data.js'],{cwd:root,encoding:'utf8'})).FNP_DATA;
+// Approved 29 November: bridge the mobile sign-off with an ellipsis.
+const infinity=published.posts.find(p=>p.id===1);
+infinity.content=infinity.content.replace('DM me for it ', 'DM me for it... ');
 const ownerCount=97+refresh.added.filter(c=>!c.creator).length+latest.length;
 test('approved rating changes preserve the original cards and stories',()=>{
  const previous=read(cp.execFileSync('git',['show','2cde8d8:assets/site-v3/data.js'],{cwd:root,encoding:'utf8'})).FNP_DATA;
