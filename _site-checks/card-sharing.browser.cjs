@@ -30,7 +30,7 @@ const shares=ctx.window.FNP_CARD_SHARES,origin=process.env.FNP_SHARE_TEST_URL||'
  await crawler.goto(shares[101].url.replace('https://friendnotphoe.com/',origin));
  assert.equal(await crawler.locator('meta[property="og:image"]').getAttribute('content'),'https://friendnotphoe.com/'+shares[101].preview);
  assert.equal(await crawler.locator('meta[property="og:image:width"]').getAttribute('content'),'1200');
- assert.ok(crawler.url().includes('/cards/camino/'));
+ assert.ok(new URL(crawler.url()).pathname==='/camino/');
  assert.match(await crawler.title(),/Camino/);
  const response=await crawler.request.get(origin+shares[101].preview);assert.equal(response.status(),200);assert.match(response.headers()['content-type'],/image\/jpeg/);
  fs.writeFileSync(path.join(out,origin.startsWith('https:')?'production.json':'browser.json'),JSON.stringify({origin,nativeAttachment:true,jpegNotBlack:true,directLinkReady:true,linkOnly:true,clipboard:true,crawlerMetadata:true,redirect:true,labels:['Everyone','Z','Friends'],errors},null,2));

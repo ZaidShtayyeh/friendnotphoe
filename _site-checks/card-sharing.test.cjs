@@ -20,7 +20,8 @@ test('every live card has current, static share metadata and a unique non-fragme
   const source=fs.readFileSync(path.join(root,card.image.split('?')[0]));
   const version=crypto.createHash('sha256').update('share-v1').update(source).update(surface).update(JSON.stringify([card.name,card.city,card.hp,card.creator?.name||'',search[card.id]?.vibes||''])).digest('hex').slice(0,12);
   assert.equal(share.version,version,'Rebuild share assets after editing '+card.name);
-  assert.equal(url.searchParams.get('v'),version);
+  assert.equal(url.search,'');
+  assert.match(url.pathname,/^\/[a-z0-9-]+\/$/);
   const full=await sharp(path.join(root,share.image)).metadata(),preview=await sharp(path.join(root,share.preview)).metadata();
   assert.deepEqual([full.width,full.height,full.format,full.hasAlpha],[1500,2100,'jpeg',false]);
   assert.deepEqual([preview.width,preview.height,preview.format,preview.hasAlpha],[1200,630,'jpeg',false]);

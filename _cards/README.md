@@ -24,6 +24,27 @@ pages and print files. Original submission records remain a historical record.
 
 ## Card sharing
 
-After adding or editing a card, run `node _cards/build-shares.mjs` before publishing. It builds `/cards/<slug>/` pages with per-card Open Graph metadata, versioned preview images and opaque 1500 × 2100 JPEG attachments. The website shares these URLs; old `#card/` viewer links still work. Bots receive static metadata, while visitors open the existing card viewer. The builder reuses unchanged images and refreshes the manifest cache key automatically. Keep generated pages, JPEGs, the manifest and `index.html` in the same release.
+After adding or editing a card, run `node _cards/build-shares.mjs` before publishing. It builds `/<place-name>/` pages with per-card Open Graph metadata, versioned preview images and opaque 1500 × 2100 JPEG attachments. The website shares the clean URLs without query strings. Old `/cards/<slug>/` and `#card/` links still open the correct card at its new address. The builder reuses unchanged images, refreshes the manifest cache key, and regenerates the public card and article pages. Keep generated pages, JPEGs, the manifest and `index.html` in the same release.
 
 The shared paper surface is baked into these JPEGs exactly once. Do not add a second surface to them. The website continues to use its unchanged V12 WebP files plus the shared CSS surface.
+
+
+## Article and card URLs
+
+Article titles and place names use lowercase, hyphenated root paths, such as
+`/from-a-friend-to-infinity/`, `/for-us-amongst-friends/`, and `/mary-os/`.
+The shared slug rules live in `assets/site-v3/routes.js`. Duplicate names and
+existing-path conflicts stop the page builder before it overwrites anything.
+
+After editing `index.html`, article content, or article artwork, run
+`node _cards/build-routes.mjs`. This rebuilds every page from the current app
+shell, preserving the root asset base, and refreshes article share previews,
+`assets/site-v3/page-routes.json`, and `sitemap.xml`. Article text is present in
+the static HTML as well as the interactive app. Card pages keep the same viewer
+and support browser Back/Forward and refreshes at their own URL.
+
+Run `node --test _site-checks/*.test.cjs` and
+`node _site-checks/clean-routes.browser.mjs` before publishing URL changes.
+The browser check serves the checkout itself, blocks external analytics, and
+checks every generated address, old links, history, mobile, and planet swapping.
+For production verification, set `FNP_ROUTE_TEST_URL=https://friendnotphoe.com`.
