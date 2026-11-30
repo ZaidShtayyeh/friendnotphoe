@@ -1,7 +1,7 @@
 /* Shared, deterministic canvas renderer for the article animation and exports. */
 (function (scope) {
   const W = 1200, H = 960, DURATION = 10, TAU = Math.PI * 2;
-  const palette = { space: '#0a142d', cream: '#f2f0e7', green: '#4ccc76', coral: '#e4645c' };
+  const palette = { space: '#030711', cream: '#f2f0e7', green: '#4ccc76', coral: '#e4645c' };
   function createScene(canvas, paths, createCanvas, Path, {showTitle = false, assets = {}, height = 960, planetY = 480} = {}) {
     const H = height;
     const ctx = canvas.getContext('2d');
@@ -18,7 +18,7 @@
     }));
     const background = createCanvas(W, H), bg = background.getContext('2d');
     const base = bg.createRadialGradient(600, planetY + 50, 0, 600, planetY + 50, Math.max(800, H * .7));
-    base.addColorStop(0, '#132444'); base.addColorStop(.55, palette.space); base.addColorStop(1, '#070d1f');
+    base.addColorStop(0, '#070f22'); base.addColorStop(.55, palette.space); base.addColorStop(1, '#010309');
     bg.fillStyle = base; bg.fillRect(0, 0, W, H);
     for (let i = 0; i < 24000; i++) {
       bg.fillStyle = i % 2 ? 'rgba(242,240,231,.025)' : 'rgba(0,0,0,.035)';

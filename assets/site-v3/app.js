@@ -183,7 +183,7 @@ function syncInfinityArt(){
  for(const item of infinityFrames){
   const {frame,visible}=item,view=frame.dataset.infinityView;
   const showing=state.page===view&&visible&&(view==='adventures'?post.art==='infinity':activePost.art==='infinity');
-  if(showing&&!frame.getAttribute('src'))frame.src='assets/article-infinity/index.html?v=20261129-navy';
+  if(showing&&!frame.getAttribute('src'))frame.src='assets/article-infinity/index.html?v=20261129-near-black';
   if(frame.getAttribute('src'))frame.contentWindow?.postMessage({type:'fnp-art-visibility',active:showing&&(view!=='adventures'||journalArtRevealed)},location.origin);
  }
 }
@@ -193,7 +193,7 @@ for(const {frame} of infinityFrames){frame.addEventListener('load',syncInfinityA
 function setArticle(p){
  activePost=p;$('#article-meta').textContent=p.city+' / '+p.date;$('#article-title').textContent=p.title;
  const infinity=p.art==='infinity';$('.article-ring').hidden=infinity;$('#article-infinity').hidden=!infinity;
- if(infinity&&!$('#article-infinity-frame').getAttribute('src'))$('#article-infinity-frame').src='assets/article-infinity/index.html?v=20261129-navy';
+ if(infinity&&!$('#article-infinity-frame').getAttribute('src'))$('#article-infinity-frame').src='assets/article-infinity/index.html?v=20261129-near-black';
  $('#article-body').classList.toggle('document-format',p.format==='google-doc');$('#article-body').innerHTML=p.content;
  for(const img of $$('#article-body img'))if(img.getAttribute('src')?.startsWith('assets/'))img.src=asset(img.getAttribute('src'));
  syncInfinityArt();

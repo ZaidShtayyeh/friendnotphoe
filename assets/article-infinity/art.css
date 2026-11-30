@@ -1,6 +1,6 @@
-html,body{margin:0;background:#0a142d}button{cursor:pointer}
+html,body{margin:0;background:#030711}button{cursor:pointer}
 @font-face{font-family:'Fnp Display';src:url('../site-v3/assets/luckiest-guy.ttf') format('truetype');font-weight:400;font-display:block}
-#fnp-planet-swap{position:relative;width:100%;background:#0a142d;color:#f2f0e7;overflow:hidden}
+#fnp-planet-swap{position:relative;width:100%;background:#030711;color:#f2f0e7;overflow:hidden}
 #fnp-planet-swap canvas{display:block;width:100%;height:auto;aspect-ratio:5/4}
 #fnp-planet-swap .fnp-controls{position:absolute;left:18px;right:18px;bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 #fnp-planet-swap .fnp-controls button{box-sizing:border-box;min-height:44px;border:0;border-radius:0;padding:10px 8px;background:transparent;color:#f2f0e7;font:400 13px Arial,sans-serif;white-space:nowrap}
