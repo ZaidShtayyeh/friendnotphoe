@@ -190,5 +190,37 @@
     "lat": 41.3791405,
     "lng": 2.173138,
     "copyVerbatim": true
+  },
+  {
+    "id": 135,
+    "key": "warios-beef-and-pork",
+    "name": "Wario’s Beef & Pork",
+    "city": "Columbus",
+    "hp": 230,
+    "color": "green",
+    "badge": "Columbus",
+    "area": "Clintonville",
+    "vibes": "Freshly baked semolina rolls. Chicken Caesar + steak sandwich are exquisite. Cool employees and owner.",
+    "moves": [
+      "Chicken Caesar crispy",
+      "Steak"
+    ],
+    "stats": [
+      90,
+      20,
+      60
+    ],
+    "type": "food",
+    "creator": {
+      "kind": "friend",
+      "name": "Shaimasami"
+    },
+    "boostPoints": 60,
+    "lat": 40.0480109,
+    "lng": -83.0205501,
+    "mapsURL": "https://maps.google.com/?cid=17307752870475338649",
+    "sourceSheet": "Friend Submissions",
+    "sourceRow": 17,
+    "surfaceBaked": false
   }
 ]

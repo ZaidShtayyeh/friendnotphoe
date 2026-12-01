@@ -19,7 +19,7 @@ test('approved rating changes preserve the original cards and stories',()=>{
  assert.deepEqual(data.cards.slice(0,97),previous.cards.map(approvedExisting));assert.deepEqual(data.posts,published.posts);
 });
 test('friend names, final ratings, cities, and searchable copy match the approved cards',()=>{
- const bounds={Naples:[26,27,-82,-81],Paris:[48,49,2,3],Mallorca:[39,40,2,4],Ischia:[40,41,13,14],Chios:[38,39,25,27],Cali:[3,4,-77,-76],Barcelona:[41,42,2,3]};
+ const bounds={Naples:[26,27,-82,-81],Paris:[48,49,2,3],Mallorca:[39,40,2,4],Ischia:[40,41,13,14],Chios:[38,39,25,27],Cali:[3,4,-77,-76],Barcelona:[41,42,2,3],Columbus:[39.8,40.2,-83.2,-82.8]};
  for(const e of expected){
   const c=data.cards.find(c=>c.id===e.id);assert.ok(c);
   assert.deepEqual([c.name,c.city,c.hp,c.vibes[0],c.creator],[e.name,e.city,e.hp,e.type,e.creator]);
@@ -52,10 +52,10 @@ test('the refresh changes only approved ratings/colors and preserves every exist
 });
 test('the new owner additions preserve all 121 published cards, reviews, and both articles',()=>{
  const previousSearch=read(cp.execFileSync('git',['show','6e19927:assets/site-v3/search-data.js'],{cwd:root,encoding:'utf8'})).FNP_SEARCH;
- assert.equal(published.cards.length,121);assert.equal(data.cards.length,121+latest.length);
+ assert.equal(published.cards.length,121);assert.equal(data.cards.length,121+latest.length+expected.filter(c=>c.id>134).length);
  assert.deepEqual(data.cards.slice(0,121),published.cards);assert.deepEqual(data.posts,published.posts);
  for(const card of published.cards)assert.deepEqual(search[card.id],previousSearch[card.id]);
- assert.deepEqual(Object.keys(search).sort(),[...Object.keys(previousSearch),...latest.map(c=>String(c.id))].sort());
+ assert.deepEqual(Object.keys(search).sort(),[...Object.keys(previousSearch),...latest.map(c=>String(c.id)),...expected.filter(c=>c.id>134).map(c=>String(c.id))].sort());
  for(const e of latest){
   const card=data.cards.find(c=>c.id===e.id);
   assert.equal(card.creator,undefined);assert.equal(card.mapsURL,e.mapsURL);
