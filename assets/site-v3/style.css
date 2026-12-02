@@ -164,3 +164,55 @@ body[data-focus=heart] .home-sticky{background:var(--home-bg)}
 #detail-credit .friend-tag{border-color:#abb6a1}
 @media(max-width:1000px) and (min-width:701px){.browse-tools{flex-wrap:wrap}.browse-tools .search{flex-basis:100%}}
 @media(max-width:700px){.browse-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.browse-tools .view-switch{grid-column:1/-1;justify-self:end}.creator-label{display:flex}.card-byline{font-size:10px;padding-top:10px}.friend-tag{font-size:8px}}
+
+/* Give Safari definite card dimensions: no intrinsic image/flex sizing cycle.
+   Reserve room for Close, the friend credit and both actions, even in landscape. */
+#card-dialog{
+  --card-width:min(calc(94vw - 76px),calc(76svh * 5 / 7),calc((96svh - 160px) * 5 / 7),571.428571px);
+  width:calc(var(--card-width) + 76px);max-width:94vw;
+  padding:40px 38px 20px;
+}
+#card-dialog .detail-image{
+  width:var(--card-width);height:calc(var(--card-width) * 7 / 5);
+  min-width:0;min-height:0;max-height:none;flex:none;
+}
+#card-dialog .inspect-art{width:100%;height:100%;min-width:0;max-width:100%;max-height:none;flex:none}
+#card-dialog .inspect-art>.front-print{position:absolute;inset:0;width:100%;height:100%}
+#card-dialog .inspect-art img{position:absolute;inset:0;width:100%;height:100%;max-height:none;touch-action:pinch-zoom}
+#card-dialog .dialog-close{width:44px;height:44px;z-index:6}
+#card-dialog .modal-actions{width:max-content;max-width:calc(100vw - 24px)}
+#card-dialog .modal-actions button{white-space:nowrap;flex-shrink:0}
+@media(max-width:700px){
+  #card-dialog{--card-width:min(90vw,calc(73svh * 5 / 7),calc((96svh - 160px) * 5 / 7));width:calc(var(--card-width) + 10px);max-width:96vw;padding:44px 5px 20px}
+}
+/* Keep native pinch zoom and panning. Only the controls follow the visible
+   viewport, so zooming into the HD artwork never strands the user inside it. */
+#card-dialog[data-zoomed=true] .inspect-art img{touch-action:auto}
+#card-dialog[data-zoomed=true]::after{content:"";width:1px;height:44px;flex:none}
+#card-dialog[data-zoomed=true] .dialog-close{
+  position:fixed;right:auto;
+  left:calc(var(--visible-left) + var(--visible-width) - 52px * var(--control-scale));
+  top:calc(var(--visible-top) + 8px * var(--control-scale));
+  transform:scale(var(--control-scale));transform-origin:top left;
+}
+#card-dialog[data-zoomed=true] .modal-actions{
+  position:fixed;z-index:6;
+  left:calc(var(--visible-left) + var(--visible-width) / 2);
+  top:calc(var(--visible-top) + var(--visible-height) - 56px * var(--control-scale));
+  transform:translateX(-50%) scale(var(--control-scale));transform-origin:center top;
+}
+#card-dialog[data-zoomed=true] #card-feedback{
+  position:fixed;z-index:6;text-align:center;
+  width:calc(var(--visible-width) / var(--control-scale) - 24px);
+  left:calc(var(--visible-left) + var(--visible-width) / 2);
+  top:calc(var(--visible-top) + var(--visible-height) - 80px * var(--control-scale));
+  transform:translateX(-50%) scale(var(--control-scale));transform-origin:center top;
+}
+#maps-dialog[data-zoomed=true]{
+  right:auto;bottom:auto;margin:0;
+  left:calc(var(--visible-left) + var(--visible-width) / 2);
+  top:calc(var(--visible-top) + var(--visible-height));
+  width:min(420px,calc(var(--visible-width) / var(--control-scale)));
+  max-width:none;max-height:calc(var(--visible-height) / var(--control-scale));overflow:auto;
+  transform:translate(-50%,-100%) scale(var(--control-scale));transform-origin:center bottom;
+}
