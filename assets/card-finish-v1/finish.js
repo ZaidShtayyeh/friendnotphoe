@@ -1,29 +1,28 @@
-/* Same paper layer for shared image files as for cards on screen. */
+/* Shared texture and approved printed-serif footer for canvas exports. */
 (() => {
   'use strict';
-  const src=new URL('front-surface.svg?v=20261201-aligned',document.currentScript.src).href;
-  let surface;
-  function load(){
-    if(!surface)surface=new Promise(resolve=>{
-      const image=new Image();
-      image.onload=()=>resolve(image);
-      image.onerror=()=>{surface=null;resolve(null);};
-      image.src=src;
-    });
-    return surface;
+  const base=document.currentScript.src,cache=new Map();
+  function load(file){
+    if(!cache.has(file))cache.set(file,new Promise(resolve=>{
+      const image=new Image();image.onload=()=>resolve(image);
+      image.onerror=()=>{cache.delete(file);resolve(null);};
+      image.src=new URL(file,base).href;
+    }));
+    return cache.get(file);
   }
-  window.FnpCardFinish={async paint(ctx){
-    const image=await load();
-    if(!image)return false;
+  window.FnpCardFinish={async paint(ctx,color){
+    const valid=['blue','green','gold'].includes(color);
+    const [surface,footer]=await Promise.all([
+      load('front-surface.svg?v=20261201-aligned'),
+      valid?load('footer-'+color+'.svg?v=20261201-serif'):Promise.resolve(null)
+    ]);
+    if(!surface||(valid&&!footer))return false;
     ctx.save();
-    // Safety clip stays inside the opaque card. The SVG supplies the exact
-    // notched panel and centered photo/icon exclusions for every render path.
-    ctx.beginPath();
-    ctx.rect(ctx.canvas.width*98/1500,ctx.canvas.height*98/2100,ctx.canvas.width*1304/1500,ctx.canvas.height*1898/2100);
-    ctx.clip();
+    // The SVG supplies the exact notched panel and photo/icon exclusions.
     ctx.globalCompositeOperation='multiply';
-    ctx.drawImage(image,0,0,ctx.canvas.width,ctx.canvas.height);
+    ctx.drawImage(surface,0,0,ctx.canvas.width,ctx.canvas.height);
     ctx.restore();
+    if(footer){ctx.save();ctx.globalCompositeOperation='source-over';ctx.drawImage(footer,0,0,ctx.canvas.width,ctx.canvas.height);ctx.restore();}
     return true;
   }};
 })();

@@ -1,4 +1,4 @@
-/* Approved front: paper texture only. Original image, frame and tatreez stay intact.
+/* Approved front: paper texture and option 1 printed-serif footer. Original photos stay intact.
    One shared decoded surface; no new per-card animated filters or glints. */
 .front-print{display:block;position:relative;isolation:isolate;width:100%;aspect-ratio:5/7;line-height:0}
 .front-print>img{display:block;width:100%;height:100%;object-fit:contain}
@@ -8,3 +8,13 @@
 .map-popup .front-print{width:92px;margin:0 auto 8px}
 .map-popup .front-print>img{width:100%;height:100%;margin:0}
 .card-svg .approved-front-surface{mix-blend-mode:multiply;pointer-events:none}
+
+/* Approved 1 December: same crest, fixed Georgia Bold outlines. Source-over
+   footer sits independently of the multiply paper texture. */
+[data-card-color=blue]{--card-footer:url("footer-blue.svg?v=20261201-serif")}
+[data-card-color=green]{--card-footer:url("footer-green.svg?v=20261201-serif")}
+[data-card-color=gold]{--card-footer:url("footer-gold.svg?v=20261201-serif")}
+.front-print[data-card-color]::before,.front-surface-host[data-card-color]::before{content:"";position:absolute;inset:0;z-index:1;background:var(--card-footer) center/100% 100% no-repeat;pointer-events:none}
+.card-svg .maker-footer{opacity:0;pointer-events:none;transition:opacity .45s ease}
+.card-svg .maker-footer.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.card-svg .maker-footer{transition:none}}

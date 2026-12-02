@@ -7,7 +7,21 @@
     "separators": "original stitching",
     "tatreez": "original",
     "corners": "original flowers",
-    "protect": ["photo", "HP type icon", "all card data", "photo crops", "existing glints and motion"]
+    "protect": [
+      "photo",
+      "HP type icon",
+      "all card data",
+      "photo crops",
+      "existing glints and motion"
+    ],
+    "footer": {
+      "approved": "2026-12-01",
+      "option": "01 Printed serif",
+      "typeface": "Georgia Bold",
+      "handle": "@friend_not_phoe",
+      "implementation": "fixed vector outlines with original tatreez crest; family-specific source-over footer overlay",
+      "source": "_cards/sources/footer-serif-path.json"
+    }
   },
   "back": {
     "frame": "decorated etched",
@@ -16,6 +30,10 @@
     "tatreez": "original",
     "corners": "original flowers"
   },
-  "families": {"drink":"blue","food":"green","special":"gold"},
+  "families": {
+    "drink": "blue",
+    "food": "green",
+    "special": "gold"
+  },
   "box": "cream concept, top and bottom stitch strips removed; still a design study"
 }

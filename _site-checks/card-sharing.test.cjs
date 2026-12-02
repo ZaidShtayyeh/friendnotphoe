@@ -18,7 +18,7 @@ test('every live card has current, static share metadata and a unique non-fragme
   assert.ok(html.includes('property="og:image" content="https://friendnotphoe.com/'+share.preview+'"'));
   assert.ok(!html.includes('http-equiv="refresh"'));
   const source=fs.readFileSync(path.join(root,card.image.split('?')[0]));
-  const version=crypto.createHash('sha256').update('share-v1').update(source).update(surface).update(JSON.stringify([card.name,card.city,card.hp,card.creator?.name||'',search[card.id]?.vibes||''])).digest('hex').slice(0,12);
+  const version=crypto.createHash('sha256').update('share-v1').update(source).update(surface).update(fs.readFileSync(path.join(root,'assets/card-finish-v1/footer-'+(card.vibes.includes('special')?'gold':card.vibes.includes('food')?'green':'blue')+'.svg'))).update(JSON.stringify([card.name,card.city,card.hp,card.creator?.name||'',search[card.id]?.vibes||''])).digest('hex').slice(0,12);
   assert.equal(share.version,version,'Rebuild share assets after editing '+card.name);
   assert.equal(url.search,'');
   assert.match(url.pathname,/^\/[a-z0-9-]+\/$/);

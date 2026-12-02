@@ -2,7 +2,7 @@
 
 Approved 17 November 2026. The added decorated etched frame belongs **only on the back**.
 
-The front keeps its original tatreez, corner flowers, separators, printed information and photo. Its only new finish is the approved fine surface texture. All 1500 × 2100 source fronts and 750px thumbnails are preserved byte for byte. The website uses a shared surface layer instead of recompressing the photographs. Sharing composites that same layer into the existing image export; the creator, review and inspiration card also use it.
+The front keeps its original tatreez, corner flowers, separators, printed information and photo. Its added finishes are the approved fine surface texture and the option 1 printed-serif footer approved on 1 December 2026. All 1500 × 2100 source fronts and 750px thumbnails are preserved byte for byte. The website uses a shared surface layer instead of recompressing the photographs. Sharing composites that same layer into the existing image export; the creator, review and inspiration card also use it.
 
 `approved-finish.json` records the selection. `assets/card-finish-v1/front-surface.svg` contains the exact grain settings and protected photo/icon regions from the approved study. Render it using multiply compositing. Do not bake it into the source and also overlay it in the browser.
 
@@ -15,6 +15,14 @@ Future front cards automatically receive the finish through the shared rendering
 Validation: run `node --test _site-checks/*.test.cjs` and `node _site-checks/card-finish.browser.mjs`. The browser check blocks notification and submission requests.
 
 Rollback: revert the release commit, then publish normally. No source photos or card records need restoration.
+
+## Approved footer
+
+Option **01 Printed serif / Georgia Bold**, approved 1 December 2026, replaces the old decorative handle lettering on all front cards. The original tatreez crest, burgundy ink and placement remain. `@friend_not_phoe` is fixed vector artwork in `_cards/sources/footer-serif-path.json`; do not retype it using a fallback font. Native ink width is 140 at center x530, bottom y1479, on the 1060 × 1484 design grid.
+
+Run `node _cards/build-footer.mjs` after an approved footer-source change. It builds `assets/card-finish-v1/footer-{blue,green,gold}.svg`. The background/crest is a tiny, registered source-art crop; the lettering stays vector. Composite the full-size SVG **source-over**, after the multiply paper layer, without resizing the card. Only export pixels x639…860, y2006…2099 may change. Never burn it into the original WebPs and also add the browser layer.
+
+The site marks every front wrapper with `data-card-color`; CSS supplies the matching footer on grid, entrance, map and detail views. Creator previews carry matching SVG images through color changes and review. Canvas exports use `FnpCardFinish.paint(ctx, color)`. Sharing hashes and composites the same footer. Package/print exports mark `footerBaked: true` and must not receive another overlay. Older source masters can keep the old footer beneath this replacement; the shared finish is authoritative.
 
 ## Vibes punctuation
 

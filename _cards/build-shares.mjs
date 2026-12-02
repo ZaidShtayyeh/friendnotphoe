@@ -15,16 +15,19 @@ for(const name of ['data','search-data'])vm.runInNewContext(await fs.readFile(pa
 const cards=context.window.FNP_DATA.cards,search=context.window.FNP_SEARCH;
 const rawSurface=await fs.readFile(path.join(root,'assets/card-finish-v1/front-surface.svg'));
 const surface=await sharp(rawSurface).png().toBuffer();
+const color=c=>c.vibes.includes('special')?'gold':c.vibes.includes('food')?'green':'blue';
+const footers={};
+for(const family of ['blue','green','gold']){const raw=await fs.readFile(path.join(root,'assets/card-finish-v1/footer-'+family+'.svg'));footers[family]={raw,png:await sharp(raw).png().toBuffer()};}
 const slug=c=>c.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,'').replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const checksum=(image,c)=>crypto.createHash('sha256').update('share-v1').update(image).update(rawSurface).update(JSON.stringify([c.name,c.city,c.hp,c.creator?.name||'',search[c.id]?.vibes||''])).digest('hex').slice(0,12);
+const checksum=(image,c)=>crypto.createHash('sha256').update('share-v1').update(image).update(rawSurface).update(footers[color(c)].raw).update(JSON.stringify([c.name,c.city,c.hp,c.creator?.name||'',search[c.id]?.vibes||''])).digest('hex').slice(0,12);
 const shares={};let next=0;
 async function build(c){
  const name=slug(c),base='/'+name+'/',source=await fs.readFile(path.join(root,c.image.split('?')[0])),version=checksum(source,c);
  const full='assets/card-share/'+name+'-'+version+'.jpg',preview='assets/card-share/'+name+'-'+version+'-preview.jpg';
  const url='https://friendnotphoe.com'+base;
  try{await fs.access(path.join(root,full));await fs.access(path.join(root,preview))}catch{
-  const printed=await sharp(source).composite([{input:surface,blend:'multiply'}]).png().toBuffer();
+  const printed=await sharp(source).composite([{input:surface,blend:'multiply'},{input:footers[color(c)].png,blend:'over'}]).png().toBuffer();
   await sharp(printed).flatten({background:'#f2f0e7'}).jpeg({quality:92,chromaSubsampling:'4:4:4',progressive:true}).toFile(path.join(root,full));
   const card=await sharp(printed).resize(420,588).png().toBuffer();
   const shadow=Buffer.from('<svg width="1200" height="630"><defs><filter id="s"><feGaussianBlur stdDeviation="5"/></filter></defs><rect x="390" y="26" width="420" height="588" rx="15" fill="#263125" opacity=".16" filter="url(#s)"/></svg>');

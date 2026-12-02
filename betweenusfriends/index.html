@@ -549,7 +549,7 @@
       document.querySelector('meta[name="theme-color"]').content = '#20291e';
     }
   </script>
-  <link rel="stylesheet" href="../assets/card-finish-v1/finish.css?v=20261201-aligned">
+  <link rel="stylesheet" href="../assets/card-finish-v1/finish.css?v=20261201-serif">
 </head>
 <body>
   <header>
@@ -803,6 +803,10 @@
             <rect id="card-bar-drink" class="bar-fill" x="293" y="1814.6" width="0" height="31.6" rx="15.8"/>
             <rect id="card-bar-scene" class="bar-fill" x="293" y="1915.6" width="0" height="31.6" rx="15.8"/>
             <image class="approved-front-surface" href="../assets/card-finish-v1/front-surface.svg?v=20261201-aligned" width="1500" height="2100" aria-hidden="true"/>
+            <image class="maker-footer on" data-color="neutral" href="../assets/card-finish-v1/footer-green.svg?v=20261201-serif" width="1500" height="2100" filter="url(#f-neutral)" aria-hidden="true"/>
+            <image class="maker-footer" data-color="green" href="../assets/card-finish-v1/footer-green.svg?v=20261201-serif" width="1500" height="2100" aria-hidden="true"/>
+            <image class="maker-footer" data-color="blue" href="../assets/card-finish-v1/footer-blue.svg?v=20261201-serif" width="1500" height="2100" aria-hidden="true"/>
+            <image class="maker-footer" data-color="gold" href="../assets/card-finish-v1/footer-gold.svg?v=20261201-serif" width="1500" height="2100" aria-hidden="true"/>
           </svg>
           <div class="photo-hit" id="cardHit" role="group" aria-label="Your picture. Drop a photo here, or once it's in, drag it or use the arrow keys to frame it. Plus and minus zoom."><span class="hit-hud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg><span class="mouse-hud">Drag to frame · scroll to zoom</span></span></div>
         </div>
@@ -834,7 +838,7 @@
 
   <dialog class="inspo" id="inspo" aria-label="A real card for inspo: Time Again">
     <button type="button" class="inspo-close" id="inspoClose" aria-label="Close">✕</button>
-    <div class="inspo-card front-surface-host" id="inspoCard"><img src="../assets/cards-finish-v12/timeagain.webp" alt="The Time Again card: Lower East Side, HP 280, with its vibes and three special moves" width="1500" height="2100" decoding="async"></div>
+    <div class="inspo-card front-surface-host" data-card-color="gold" id="inspoCard"><img src="../assets/cards-finish-v12/timeagain.webp" alt="The Time Again card: Lower East Side, HP 280, with its vibes and three special moves" width="1500" height="2100" decoding="async"></div>
     <p class="inspo-note">Say what it is, who it's for, what to get. Time Again nails it.</p>
   </dialog>
 
@@ -1120,7 +1124,7 @@
       var color = CATEGORY_CHASSIS[category] || 'neutral';
       var palette = COLORS[color];
       if (color !== currentColor) {
-        Array.prototype.forEach.call(svg.querySelectorAll('.chassis'), function (img) {
+        Array.prototype.forEach.call(svg.querySelectorAll('.chassis,.maker-footer'), function (img) {
           img.classList.toggle('on', img.getAttribute('data-color') === color);
         });
         if (currentColor !== 'neutral' || color !== 'neutral') popCard();

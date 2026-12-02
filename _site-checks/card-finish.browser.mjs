@@ -25,6 +25,7 @@ try{
   await page.goto(origin+'/#explore');await page.waitForFunction(()=>document.querySelectorAll('#cards .card-item').length===window.FNP_DATA.cards.length);
   const expectedCount=await page.evaluate(()=>window.FNP_DATA.cards.length);
   assert.equal(await page.locator('#cards .front-print').count(),expectedCount);
+  const badFooters=await page.locator('#cards .card-item').evaluateAll(items=>items.filter(el=>{const c=window.FNP_DATA.cards.find(c=>c.id===Number(el.dataset.id));const color=c.vibes.includes('special')?'gold':c.vibes.includes('food')?'green':'blue';const wrapper=el.querySelector('.front-print');return wrapper.dataset.cardColor!==color||!getComputedStyle(wrapper,'::before').backgroundImage.includes('footer-'+color+'.svg');}).map(e=>e.dataset.id));assert.deepEqual(badFooters,[]);
   assert.equal(await page.locator('#cards .twinkle').count(),expectedCount*6);
   assert.equal(await page.locator('.category .mini-deck img').count(),8);
   const source=await page.evaluate(()=>window.FNP_DATA.cards);
@@ -34,6 +35,9 @@ try{
     await page.goto(origin+'/#card/'+slug(card));
     await page.waitForSelector('#card-dialog[open] .front-print img');
     assert.equal(await page.locator('#card-dialog .twinkle').count(),7);
+    const family={drink:'blue',food:'green',special:'gold'}[type];
+    assert.equal(await page.locator('#card-dialog .front-print').getAttribute('data-card-color'),family);
+    assert.ok(await page.locator('#card-dialog .front-print').evaluate((el,color)=>getComputedStyle(el,'::before').backgroundImage.includes('footer-'+color+'.svg'),family));
     assert.deepEqual(await page.locator('#card-dialog img').evaluate(img=>[img.naturalWidth,img.naturalHeight]),[1500,2100]);
     assert.equal(await page.locator('#card-dialog .front-print').evaluate(el=>getComputedStyle(el,'::after').mixBlendMode),'multiply');
     await page.locator('#card-dialog .front-print').screenshot({path:path.join(out,type+'-front.png')});
@@ -44,13 +48,13 @@ try{
     const base=await load('assets/cards-finish-v12/theyork.webp');
     const canvas=document.createElement('canvas');canvas.width=1500;canvas.height=2100;const ctx=canvas.getContext('2d');ctx.drawImage(base,0,0);
     const before=ctx.getImageData(0,0,1500,2100).data;
-    const applied=await window.FnpCardFinish.paint(ctx),after=ctx.getImageData(0,0,1500,2100).data;
+    const applied=await window.FnpCardFinish.paint(ctx,'gold'),after=ctx.getImageData(0,0,1500,2100).data;
     const changed=(x0,y0,x1,y1,circle=false,opaque=false)=>{let n=0;for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){if(circle&&(x-1309.3)**2+(y-170.8)**2>41**2)continue;const i=(y*1500+x)*4;if(opaque&&before[i+3]!==255)continue;for(let ch=0;ch<4;ch++)if(before[i+ch]!==after[i+ch]){n++;break;}}return n;};
     const edge=[];for(let y=0;y<90;y++)for(let x=0;x<1500;x++){const i=(y*1500+x)*4;if(before.slice(i,i+4).some((v,ch)=>v!==after[i+ch]))edge.push([x,y,[...before.slice(i,i+4)],[...after.slice(i,i+4)]]);}
-    return {edge,applied,photo:changed(176,246,1324,996),icon:changed(1261,123,1357,219,true),tatreez:changed(0,0,1500,90,false,true),paper:changed(160,1150,1340,1400)};
+    return {edge,applied,photo:changed(176,246,1324,996),icon:changed(1261,123,1357,219,true),tatreez:changed(0,0,1500,90,false,true),paper:changed(160,1150,1340,1400),footer:changed(639,2006,861,2100)};
   });
   // Canvas readback can round semi-transparent corner RGB by one; alpha must stay exact.
-  assert.ok(pixels.edge.every(([, ,a,b])=>a[3]===b[3]&&a.every((v,i)=>Math.abs(v-b[i])<=1)));assert.ok(pixels.applied);assert.equal(pixels.photo,0);assert.equal(pixels.icon,0);assert.equal(pixels.tatreez,0);assert.ok(pixels.paper>1000);
+  assert.ok(pixels.edge.every(([, ,a,b])=>a[3]===b[3]&&a.every((v,i)=>Math.abs(v-b[i])<=1)));assert.ok(pixels.applied);assert.equal(pixels.photo,0);assert.equal(pixels.icon,0);assert.equal(pixels.tatreez,0);assert.ok(pixels.paper>1000);assert.ok(pixels.footer>500);
   for(const color of ['blue','green','gold']){
     const dims=await page.evaluate(src=>new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve([i.naturalWidth,i.naturalHeight]);i.onerror=reject;i.src=src;}),'assets/card-finish-v1/backs/'+color+'.webp');
     assert.deepEqual(dims,[1500,2100]);
@@ -59,6 +63,7 @@ try{
   await page.locator('#sort-picker').click();await page.locator('.choice-option[data-value="hp"]').click();
   assert.equal(await page.locator('#cards .card-button').first().getAttribute('data-card'),String([...source].sort((a,b)=>b.hp-a.hp||a.name.localeCompare(b.name))[0].id));
   await page.locator('[data-arrange="all"]').click();assert.equal(await page.locator('#cards .front-print').count(),expectedCount);
+
   await page.locator('#cards .card-button').first().click();await page.waitForSelector('#card-dialog .front-print img');
   await page.keyboard.press('ArrowRight');await page.waitForSelector('#card-dialog[aria-label]:not([aria-busy="true"]) .front-print img');await page.keyboard.press('Escape');
   await page.evaluate(()=>{
@@ -79,10 +84,18 @@ try{
   await page.screenshot({path:path.join(out,'phone-card.png')});
   await page.goto(origin+'/betweenusfriends/');await page.waitForSelector('.approved-front-surface',{state:'attached'});
   assert.equal(await page.locator('.approved-front-surface').count(),1);
+  assert.equal(await page.locator('#card .maker-footer.on').getAttribute('data-color'),'neutral');
+  for(const [label,color] of [['.scene-food','green'],['.scene-drink','blue'],['.scene-gold','gold']]){
+    await page.locator(label).click();await page.waitForFunction(color=>document.querySelector('#card').dataset.color===color,color);
+    assert.equal(await page.locator('#card .maker-footer.on').count(),1);
+    assert.equal(await page.locator('#card .maker-footer.on').getAttribute('data-color'),color);
+    assert.ok((await page.locator('#card .maker-footer.on').getAttribute('href')).includes('footer-'+color+'.svg'));
+  }
   await page.locator('#stageTab').click();
   await page.locator('[data-inspo]').first().click();await page.waitForSelector('#inspo[open]');
   const inspo=await page.locator('#inspoCard').boundingBox();assert.ok(inspo.width>100&&inspo.x>=0&&inspo.x+inspo.width<=390);
   assert.equal(await page.locator('#inspoCard').evaluate(el=>getComputedStyle(el,'::after').mixBlendMode),'multiply');
+  assert.ok(await page.locator('#inspoCard').evaluate(el=>getComputedStyle(el,'::before').backgroundImage.includes('footer-gold.svg')));
   await page.screenshot({path:path.join(out,'phone-creator-inspiration.png')});
   await page.emulateMedia({reducedMotion:'no-preference'});await page.goto(origin+'/#home');
   await page.waitForFunction(()=>[...document.querySelectorAll('.flight-card img')].length===4&&[...document.querySelectorAll('.flight-card img')].every(img=>img.complete&&img.naturalWidth===750&&img.loading==='eager'));
