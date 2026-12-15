@@ -30,7 +30,7 @@ test('new tracker cards have unique links, correct categories and valid city loc
     const [south,north,west,east]=bounds[c.city];assert.ok(c.lat>south&&c.lat<north&&c.lng>west&&c.lng<east,e.name);
     for(const field of ['area','vibes','moves'])assert.ok(ctx.window.FNP_SEARCH[c.id][field],e.name+' '+field);
   }
-  assert.deepEqual(Object.fromEntries(['NYC','Boston','London'].map(city=>[city,data.cards.filter(c=>c.city===city).length])),{NYC:84,Boston:8,London:9});
+  assert.deepEqual(Object.fromEntries(['NYC','Boston','London'].map(city=>[city,data.cards.filter(c=>c.city===city).length])),{NYC:86,Boston:8,London:9});
 });
 test('the homepage entrance lands in the first four positions in both layouts',()=>{
   const source=fs.readFileSync(path.join(root,'assets/site-v3/app.js'),'utf8');

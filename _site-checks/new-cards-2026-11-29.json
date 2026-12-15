@@ -279,5 +279,54 @@
     "sourceSheet": "Sheet1",
     "sourceRow": 102,
     "surfaceBaked": false
+  },
+  {
+    "id": 136,
+    "key": "le-petit-nissa",
+    "name": "Le Petit Nissa",
+    "city": "NYC",
+    "hp": 340,
+    "color": "gold",
+    "badge": "NYC",
+    "area": "SoHo",
+    "vibes": "The perfect first-come, first-served Parisian spot in NYC. Very “fuck you, we have good taste” type of place. Tight tables, fast service and a menu (food and drinks) that makes you want to order everything. You should. Everyone is French, open kitchen with two women chefs (shoutout) and a kitchen team that is on their shit. Pls go while you still can.",
+    "moves": [
+      "Everything...",
+      "& the tomato martini"
+    ],
+    "stats": [
+      85,
+      85,
+      90
+    ],
+    "type": "special",
+    "mapsURL": "https://maps.google.com/?cid=1200114853731898706",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 103,
+    "surfaceBaked": false
+  },
+  {
+    "id": 137,
+    "key": "adels-halal-food",
+    "name": "Adel’s Halal Food",
+    "city": "NYC",
+    "hp": 240,
+    "color": "green",
+    "badge": "NYC",
+    "area": "Midtown",
+    "vibes": "Wait, why was this actually really good??? Egyptian mandem holding it down. There will be a line but it moves fast. Not a go-out-of-your-way type of thing, but as someone who doesn’t really do NYC street food, I really do fw this. Type shit.",
+    "moves": [
+      "Comboooooo"
+    ],
+    "stats": [
+      70,
+      5,
+      5
+    ],
+    "type": "food",
+    "mapsURL": "https://maps.google.com/?cid=10237056674453852351",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 104,
+    "surfaceBaked": false
   }
 ]

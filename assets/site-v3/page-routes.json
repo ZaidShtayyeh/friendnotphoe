@@ -665,6 +665,16 @@
     "path": "/warios-beef-and-pork/"
   },
   {
+    "kind": "card",
+    "id": 136,
+    "path": "/le-petit-nissa/"
+  },
+  {
+    "kind": "card",
+    "id": 137,
+    "path": "/adels-halal-food/"
+  },
+  {
     "kind": "article",
     "id": 1,
     "path": "/from-a-friend-to-infinity/"
